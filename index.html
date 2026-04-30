@@ -4,73 +4,89 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Báo Cáo Công Nợ | Lalia Việt Nam</title>
+    <!-- Nhúng Font chữ chuẩn UI hiện đại (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
-        body { background: #e9ecef; font-size: 10pt; color: #333; }
+        /* CSS Reset & Typography */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: #f1f5f9; font-size: 10pt; color: #1e293b; line-height: 1.5; }
         
-        #loading-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255, 255, 255, 0.95); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 9999; }
-        .spinner { border: 4px solid #f3f3f3; border-top: 4px solid #0056b3; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; }
+        /* Loading Overlay */
+        #loading-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255, 255, 255, 0.95); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 9999; backdrop-filter: blur(4px); }
+        .spinner { border: 3px solid #e2e8f0; border-top: 3px solid #0f172a; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         .hidden { display: none !important; }
 
-        .report-container { background: white; max-width: 190mm; min-height: 280mm; margin: 20px auto; padding: 15mm 10mm; box-shadow: 0 4px 15px rgba(0,0,0,0.1); position: relative; }
-        
-        .demo-watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-30deg); font-size: 6vw; color: rgba(255, 0, 0, 0.05); font-weight: bold; text-transform: uppercase; z-index: 0; pointer-events: none; white-space: nowrap; }
+        /* Report Paper Style */
+        .report-container { background: #ffffff; max-width: 190mm; min-height: 280mm; margin: 30px auto; padding: 15mm 15mm; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border-radius: 4px; position: relative; }
+        .demo-watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-30deg); font-size: 5vw; color: rgba(220, 38, 38, 0.04); font-weight: 800; text-transform: uppercase; z-index: 0; pointer-events: none; white-space: nowrap; letter-spacing: 0.1em; }
 
-        /* Control Panel */
-        .control-panel { max-width: 190mm; margin: 20px auto 0; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex; gap: 15px; align-items: flex-end; justify-content: space-between; border-left: 4px solid #0056b3; }
-        .filter-section { display: flex; gap: 15px; flex: 1; }
+        /* Control Panel (Modern UI) */
+        .control-panel { max-width: 190mm; margin: 20px auto 0; background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); padding: 15px 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03); display: flex; gap: 20px; align-items: flex-end; justify-content: space-between; border: 1px solid #e2e8f0; }
+        .filter-section { display: flex; gap: 20px; flex: 1; }
         .control-group { display: flex; flex-direction: column; flex: 1; }
-        .control-group label { font-size: 11px; font-weight: bold; margin-bottom: 5px; color: #555; text-transform: uppercase; }
-        .control-group select { padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; outline: none; }
+        .control-group label { font-size: 11px; font-weight: 600; margin-bottom: 6px; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
+        .control-group select { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; color: #0f172a; outline: none; transition: border-color 0.2s; background: #fff; }
+        .control-group select:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
         
-        .print-options { display: flex; gap: 10px; }
-        .print-options button { padding: 10px 15px; cursor: pointer; border: none; border-radius: 4px; color: white; font-weight: bold; transition: 0.2s; font-size: 13px; }
-        .btn-print { background-color: #28a745; } .btn-print:hover { background-color: #218838; }
-        .btn-pdf { background-color: #dc3545; } .btn-pdf:hover { background-color: #c82333; }
+        /* Print Buttons */
+        .print-options { display: flex; gap: 12px; }
+        .print-options button { padding: 10px 18px; cursor: pointer; border: none; border-radius: 6px; color: white; font-weight: 600; transition: all 0.2s; font-size: 13px; display: flex; align-items: center; gap: 6px; }
+        .btn-print { background-color: #0f172a; } .btn-print:hover { background-color: #1e293b; transform: translateY(-1px); }
+        .btn-pdf { background-color: #dc2626; } .btn-pdf:hover { background-color: #b91c1c; transform: translateY(-1px); }
 
-        /* Header */
-        .header { display: flex; justify-content: space-between; border-bottom: 2px solid #0056b3; padding-bottom: 15px; margin-bottom: 25px; position: relative; z-index: 1; }
-        .company-info h2 { color: #0056b3; font-size: 14pt; margin-bottom: 5px; text-transform: uppercase; }
-        .company-info p { font-size: 9.5pt; color: #444; line-height: 1.4; }
-        .report-title { text-align: center; font-size: 16pt; font-weight: bold; margin-bottom: 20px; color: #222; text-transform: uppercase; position: relative; z-index: 1; }
+        /* Header Document */
+        .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #e2e8f0; padding-bottom: 20px; margin-bottom: 30px; position: relative; z-index: 1; }
+        .company-info h2 { color: #0f172a; font-size: 14pt; font-weight: 800; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.03em; }
+        .company-info p { font-size: 9.5pt; color: #475569; line-height: 1.5; }
+        .doc-meta { text-align: right; line-height: 1.6; font-size: 9.5pt; color: #64748b; }
+        .doc-meta .font-bold { color: #0f172a; font-weight: 600; }
         
-        /* Table Layout Optimized (Removed Mã KH) */
-        .table-data { width: 100%; border-collapse: collapse; margin-bottom: 20px; position: relative; z-index: 1; }
-        .table-data th, .table-data td { border: 1pt solid #aaa; padding: 10px 8px; text-align: left; vertical-align: middle; }
-        .table-data th { background-color: #f8f9fa; color: #0056b3; font-weight: bold; text-transform: uppercase; font-size: 9pt; }
-        .table-data tbody tr:nth-child(even) { background-color: #fdfdfd; }
+        .report-title { text-align: center; font-size: 16pt; font-weight: 800; margin-bottom: 30px; color: #0f172a; text-transform: uppercase; letter-spacing: 0.05em; position: relative; z-index: 1; }
         
-        .text-right { text-align: right; } .text-center { text-align: center; } .font-bold { font-weight: bold; }
-        .total-row { background-color: #eef2f5; color: #b30000; font-weight: bold; font-size: 11pt; }
+        /* Table Layout Xịn xò */
+        .table-data { width: 100%; border-collapse: collapse; margin-bottom: 30px; position: relative; z-index: 1; border-bottom: 2px solid #cbd5e1; }
+        .table-data th, .table-data td { padding: 12px 10px; text-align: left; vertical-align: middle; border-bottom: 1px solid #e2e8f0; }
+        .table-data th { background-color: #f8fafc; color: #475569; font-weight: 700; text-transform: uppercase; font-size: 8.5pt; letter-spacing: 0.05em; border-top: 1px solid #e2e8f0; border-bottom: 2px solid #e2e8f0; }
+        .table-data tbody tr:hover { background-color: #f1f5f9; }
+        
+        /* TIỀN TỆ CĂN PHẢI TUYỆT ĐỐI */
+        .col-money { text-align: right !important; padding-right: 15px !important; }
+        
+        .text-center { text-align: center; } 
+        .font-bold { font-weight: 600; color: #0f172a; }
+        .text-sub { font-size: 8pt; color: #64748b; margin-top: 2px; display: block; }
+        
+        .total-row { background-color: #f8fafc; }
+        .total-row td { font-weight: 700; font-size: 11pt; color: #0f172a; border-top: 2px solid #cbd5e1; padding: 15px 10px; }
+        .total-amount { color: #dc2626 !important; font-size: 13pt !important; }
 
-        .sops-note { margin-top: 10px; padding: 10px 15px; background: #fff8e1; border-left: 3px solid #ffc107; font-size: 9pt; font-style: italic; line-height: 1.5; position: relative; z-index: 1; }
+        /* SOPs Note */
+        .sops-note { margin-top: 10px; padding: 12px 16px; background: #f8fafc; border-left: 4px solid #3b82f6; border-radius: 0 4px 4px 0; font-size: 9pt; color: #334155; line-height: 1.6; position: relative; z-index: 1; }
         
-        /* Chữ ký SOPs 5 Thành phần */
-        .signatures { display: flex; justify-content: space-between; text-align: center; margin-top: 30px; position: relative; z-index: 1; }
+        /* Signatures Form */
+        .signatures { display: flex; justify-content: space-between; text-align: center; margin-top: 40px; position: relative; z-index: 1; }
         .signatures div { flex: 1; padding: 0 5px; }
-        .signatures h4 { font-weight: bold; color: #333; font-size: 10pt; min-height: 28px; display: flex; align-items: center; justify-content: center; }
-        .signatures p.sub { font-size: 8.5pt; font-style: italic; color: #666; margin-top: 2px; margin-bottom: 80px; /* Tạo khoảng trống ký tươi */ }
+        .signatures h4 { font-weight: 700; color: #0f172a; font-size: 9.5pt; text-transform: uppercase; letter-spacing: 0.02em; }
+        .signatures p.sub { font-size: 8.5pt; font-style: italic; color: #64748b; margin-top: 4px; margin-bottom: 90px; }
 
-        #error-banner { background: #ffdddd; color: #d8000c; padding: 10px; text-align: center; font-weight: bold; font-size: 12px; display: none; margin-bottom: 10px; }
+        #error-banner { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; padding: 12px; text-align: center; font-weight: 600; font-size: 12.5px; border-radius: 6px; display: none; margin-bottom: 15px; }
 
         @media print {
             body { background: white; }
             .control-panel, .no-print { display: none !important; }
-            .report-container { margin: 0; padding: 0; box-shadow: none; border: none; max-width: 100%; }
-            @page { size: A4 portrait; margin: 15mm 10mm; }
+            .report-container { margin: 0; padding: 0; box-shadow: none; border: none; max-width: 100%; border-radius: 0; }
+            @page { size: A4 portrait; margin: 15mm; }
         }
     </style>
 </head>
 <body>
     <div id="loading-overlay">
         <div class="spinner"></div>
-        <div style="margin-top: 15px; color: #0056b3; font-weight: bold; font-size: 14px;" id="loading-text">Hệ thống đang đồng bộ dữ liệu...</div>
+        <div style="margin-top: 15px; color: #0f172a; font-weight: 600; font-size: 14px; letter-spacing: 0.02em;" id="loading-text">Hệ thống đang trích xuất dữ liệu...</div>
     </div>
-
-    <div id="error-banner"></div>
 
     <div class="control-panel no-print">
         <div class="filter-section">
@@ -85,22 +101,24 @@
         </div>
         <div class="print-options">
             <button class="btn-print" onclick="window.print()">🖨️ In Máy A4</button>
-            <button class="btn-pdf" onclick="exportPDF()">📄 Xuất File PDF</button>
+            <button class="btn-pdf" onclick="exportPDF()">📄 Tải PDF</button>
         </div>
     </div>
+
+    <div id="error-banner" style="max-width: 190mm; margin: 15px auto;"></div>
 
     <div class="report-container" id="report-content">
         <div id="watermark-container"></div>
         
         <div class="header">
             <div class="company-info">
-                <h2>LALIA VIỆT NAM - NƯỚC MẮM BA LÀNG</h2>
+                <h2>LALIA VIỆT NAM - BA LÀNG</h2>
                 <p><b>Trụ sở:</b> TDP Thượng Hải, phường Tĩnh Gia, Thanh Hóa</p>
-                <p><b>Liên hệ:</b> 0976.459.995 | www.balang.com.vn</p>
+                <p><b>Hotline:</b> 0976.459.995 &nbsp;|&nbsp; <b>Web:</b> www.balang.com.vn</p>
             </div>
-            <div style="text-align: right; line-height: 1.5;">
+            <div class="doc-meta">
                 <p>Mã chứng từ: <span class="font-bold">AR-<span id="doc-id"></span></span></p>
-                <p>Ngày xuất: <span class="font-bold" id="print-date"></span></p>
+                <p>Kỳ báo cáo: <span class="font-bold" id="print-date"></span></p>
             </div>
         </div>
 
@@ -110,10 +128,10 @@
             <thead>
                 <tr>
                     <th style="width: 5%;" class="text-center">STT</th>
-                    <th style="width: 35%;">Tên Khách Hàng / Đại Lý</th>
-                    <th style="width: 15%;" class="text-center">SĐT Liên Hệ</th>
+                    <th style="width: 35%;">Khách Hàng / Đại Lý</th>
+                    <th style="width: 15%;" class="text-center">Liên Hệ</th>
                     <th style="width: 25%;">Phụ Trách Bán Hàng</th>
-                    <th style="width: 20%;" class="text-right">Tổng Nợ (VNĐ)</th>
+                    <th style="width: 20%;" class="col-money">Dư Nợ (VNĐ)</th>
                 </tr>
             </thead>
             <tbody id="table-body">
@@ -121,17 +139,16 @@
             </tbody>
             <tfoot>
                 <tr class="total-row">
-                    <td colspan="4" class="text-right">TỔNG DƯ NỢ CẦN THU:</td>
-                    <td class="text-right" id="total-amount">0</td>
+                    <td colspan="4" class="col-money" style="padding-right: 20px;">TỔNG CỘNG:</td>
+                    <td class="col-money total-amount" id="total-amount">0</td>
                 </tr>
             </tfoot>
         </table>
 
         <div class="sops-note">
-            <b>[Kỷ Luật Thép - Quản trị Dòng Tiền]:</b> Yêu cầu các Giám sát khu vực đôn đốc nhân sự thu hồi dứt điểm các khoản nợ theo định mức. Áp dụng kỷ luật SOPs trong giao tiếp để đảm bảo tỷ lệ thu hồi đạt 100% trong kỳ báo cáo.
+            <span style="font-weight: 700; color: #0f172a;">[Quy định Quản trị Dòng tiền]:</span> Yêu cầu Giám sát khu vực đôn đốc nhân sự trực thuộc thu hồi dứt điểm các khoản công nợ. Áp dụng kỷ luật SOPs trong đàm phán để đảm bảo tỷ lệ chuyển đổi dòng tiền đạt 100% trong kỳ.
         </div>
 
-        <!-- Layout 5 Chữ ký Mới -->
         <div class="signatures">
             <div>
                 <h4>Người Lập Bảng</h4>
@@ -146,11 +163,11 @@
                 <p class="sub">(Ký & Ghi rõ họ tên)</p>
             </div>
             <div>
-                <h4>Giám đốc tài chính</h4>
+                <h4>GĐ Tài chính</h4>
                 <p class="sub">(Ký & Ghi rõ họ tên)</p>
             </div>
             <div>
-                <h4>Giám đốc công ty</h4>
+                <h4>Giám đốc Công ty</h4>
                 <p class="sub">(Phê duyệt)</p>
             </div>
         </div>
@@ -159,7 +176,6 @@
     <script>
         const API_URL = 'https://script.google.com/macros/s/AKfycbwOvmT0nMfzN0xMgjqbsyIDKXI1lXHgCYYxdCUm2JfIiRrFqyf51iG8d8JmWcNM3JxR/exec'; 
         const API_TOKEN = 'Lalia2026@Huy'; 
-        
         let globalData = []; 
 
         document.addEventListener('DOMContentLoaded', async () => {
@@ -181,8 +197,7 @@
                     throw new Error(json.message || "Dữ liệu trả về rỗng.");
                 }
             } catch (error) {
-                console.warn("Lỗi API, chạy Demo Mode: ", error);
-                showError("Đang hiển thị Dữ Liệu Mẫu do mất kết nối với máy chủ.");
+                showError("Lỗi kết nối máy chủ dữ liệu. Đang hiển thị Chế Độ Bản Nháp (Demo Mode).");
                 loadDemoData(); 
             } finally {
                 populateFilters();
@@ -191,13 +206,12 @@
             }
         }
 
-        // Dữ liệu mẫu cập nhật khớp với Header mới
         function loadDemoData() {
             document.getElementById('watermark-container').innerHTML = '<div class="demo-watermark">BẢN IN THỬ NGHIỆM</div>';
             globalData = [
-                { "Tên khách hàng": "Đại lý Thuyết dự", "Địa chỉ": "Đông Lĩnh, Đông Sơn", "Số Điện thoại": "0916086839", "Người phụ trách": "THR101", "Tên_1": "Nguyễn Trọng Khánh", "Giám sát": "THR030", "Tên_gs": "Nguyễn Quang Hải", "Còn nợ": "10,000,000" },
-                { "Tên khách hàng": "Đại lý Cô Tám", "Địa chỉ": "Chợ Rừng Thông, Đông Sơn", "Số Điện thoại": "0387406132", "Người phụ trách": "THR101", "Tên_1": "Nguyễn Trọng Khánh", "Giám sát": "THR030", "Tên_gs": "Nguyễn Quang Hải", "Còn nợ": "7,783,000" },
-                { "Tên khách hàng": "Tạp hóa Bình Hà", "Địa chỉ": "Ngã 3 Rừng Thông", "Số Điện thoại": "0981750593", "Người phụ trách": "THR045", "Tên_1": "Trần Văn A", "Giám sát": "THR030", "Tên_gs": "Nguyễn Quang Hải", "Còn nợ": "1,500,000" }
+                { "Tên khách hàng": "Đại lý Thuyết dự", "Địa chỉ": "Đông Lĩnh, Đông Sơn", "Số Điện thoại": "0916.086.839", "Người phụ trách": "THR101", "Tên_1": "Nguyễn Trọng Khánh", "Giám sát": "THR030", "Tên_gs": "Nguyễn Quang Hải", "Còn nợ": "10,000,000" },
+                { "Tên khách hàng": "Đại lý Cô Tám", "Địa chỉ": "Chợ Rừng Thông, Đông Sơn", "Số Điện thoại": "0387.406.132", "Người phụ trách": "THR101", "Tên_1": "Nguyễn Trọng Khánh", "Giám sát": "THR030", "Tên_gs": "Nguyễn Quang Hải", "Còn nợ": "7,783,000" },
+                { "Tên khách hàng": "Tạp hóa Bình Hà", "Địa chỉ": "Ngã 3 Rừng Thông", "Số Điện thoại": "0981.750.593", "Người phụ trách": "THR045", "Tên_1": "Trần Văn A", "Giám sát": "THR030", "Tên_gs": "Nguyễn Quang Hải", "Còn nợ": "1,500,000" }
             ];
         }
 
@@ -207,10 +221,9 @@
             banner.style.display = 'block';
         }
 
-        // Ánh xạ Dữ liệu (Key-Value Mapping) cho Dropdown
         function populateFilters() {
-            const salesMap = new Map(); // Lưu cặp [ID, Tên]
-            const gsMap = new Map();    // Lưu cặp [ID, Tên]
+            const salesMap = new Map(); 
+            const gsMap = new Map();    
             
             globalData.forEach(row => {
                 if(row['Người phụ trách'] && row['Tên_1']) salesMap.set(row['Người phụ trách'], row['Tên_1']);
@@ -223,13 +236,8 @@
             salesSelect.innerHTML = '<option value="ALL">-- Tất cả nhân viên --</option>';
             gsSelect.innerHTML = '<option value="ALL">-- Toàn bộ hệ thống --</option>';
 
-            // Đổ value = ID, Text = Tên hiển thị
-            gsMap.forEach((name, id) => {
-                gsSelect.add(new Option(name, id));
-            });
-            salesMap.forEach((name, id) => {
-                salesSelect.add(new Option(name, id));
-            });
+            gsMap.forEach((name, id) => { gsSelect.add(new Option(name, id)); });
+            salesMap.forEach((name, id) => { salesSelect.add(new Option(name, id)); });
         }
 
         function renderTable() {
@@ -243,7 +251,6 @@
             let stt = 1;
 
             globalData.forEach(row => {
-                // Lọc logic bằng Mã ID (Value của Dropdown)
                 const matchSales = selectedSales === 'ALL' || row['Người phụ trách'] === selectedSales;
                 const matchGs = selectedGs === 'ALL' || row['Giám sát'] === selectedGs;
 
@@ -252,14 +259,19 @@
                     
                     if (noTien > 0) { 
                         total += noTien;
-                        // Render giao diện bằng Tên thật (Tên_1, Tên_gs)
                         tbody.innerHTML += `
                             <tr>
                                 <td class="text-center">${stt++}</td>
-                                <td><span class="font-bold" style="color:#0056b3">${row['Tên khách hàng']}</span><br><span style="font-size:8pt;color:#666">${row['Địa chỉ']}</span></td>
-                                <td class="text-center font-bold">${row['Số Điện thoại']}</td>
-                                <td>${row['Tên_1']}<br><span style="font-size:8pt;color:#666">GS: ${row['Tên_gs']}</span></td>
-                                <td class="text-right font-bold" style="color:#b30000">${noTien.toLocaleString('vi-VN')}</td>
+                                <td>
+                                    <span class="font-bold">${row['Tên khách hàng']}</span>
+                                    <span class="text-sub">${row['Địa chỉ']}</span>
+                                </td>
+                                <td class="text-center"><span class="font-bold">${row['Số Điện thoại']}</span></td>
+                                <td>
+                                    ${row['Tên_1']}
+                                    <span class="text-sub">GS: ${row['Tên_gs']}</span>
+                                </td>
+                                <td class="col-money font-bold" style="color: #dc2626;">${noTien.toLocaleString('vi-VN')}</td>
                             </tr>
                         `;
                     }
@@ -267,22 +279,22 @@
             });
 
             if(stt === 1) {
-                tbody.innerHTML = `<tr><td colspan="5" class="text-center" style="padding: 20px;">Không có dữ liệu công nợ phù hợp.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center" style="padding: 30px; color: #64748b;">Không có dữ liệu công nợ phát sinh trong bộ lọc này.</td></tr>`;
             }
 
-            totalEl.textContent = total.toLocaleString('vi-VN') + ' VNĐ';
+            totalEl.textContent = total.toLocaleString('vi-VN');
         }
 
         function exportPDF() {
             document.getElementById('loading-overlay').classList.remove('hidden');
-            document.getElementById('loading-text').textContent = "Đang kết xuất tệp PDF...";
+            document.getElementById('loading-text').textContent = "Đang kết xuất tệp PDF phân giải cao...";
             
             const element = document.getElementById('report-content');
             const opt = {
-                margin:       [5, 0, 5, 0],
-                filename:     `Cong_No_Ba_Lang_${document.getElementById('doc-id').textContent}.pdf`,
+                margin:       [10, 0, 10, 0],
+                filename:     `BaoCao_CongNo_AR${document.getElementById('doc-id').textContent}.pdf`,
                 image:        { type: 'jpeg', quality: 1 },
-                html2canvas:  { scale: 2, useCORS: true, letterRendering: true },
+                html2canvas:  { scale: 2.5, useCORS: true, letterRendering: true, backgroundColor: '#ffffff' },
                 jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
             };
 
