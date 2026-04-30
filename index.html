@@ -18,8 +18,7 @@
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         .hidden { display: none !important; }
 
-        /* Report Paper Style */
-        .report-container { background: #ffffff; max-width: 190mm; min-height: 280mm; margin: 30px auto; padding: 15mm; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border-radius: 4px; position: relative; }
+        .report-container { background: #ffffff; max-width: 190mm; min-height: 280mm; margin: 30px auto; padding: 10mm 15mm; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border-radius: 4px; position: relative; }
         .demo-watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-30deg); font-size: 5vw; color: rgba(220, 38, 38, 0.04); font-weight: 800; text-transform: uppercase; z-index: 0; pointer-events: none; white-space: nowrap; letter-spacing: 0.1em; }
 
         /* Control Panel */
@@ -27,86 +26,68 @@
         .filter-section { display: flex; gap: 20px; flex: 1; }
         .control-group { display: flex; flex-direction: column; flex: 1; }
         .control-group label { font-size: 11px; font-weight: 600; margin-bottom: 6px; color: #64748b; text-transform: uppercase; }
-        .control-group select { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; color: #0f172a; outline: none; background: #fff; }
+        .control-group select { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; color: #0f172a; outline: none; background: #fff; }
         
         .print-options { display: flex; gap: 12px; }
-        .print-options button { padding: 10px 18px; cursor: pointer; border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 13px; transition: all 0.2s; }
+        .print-options button { padding: 10px 18px; cursor: pointer; border: none; border-radius: 6px; color: white; font-weight: 600; font-size: 13px; transition: all 0.2s; display: flex; align-items: center; gap: 5px; }
         .btn-print { background-color: #0f172a; } .btn-print:hover { background-color: #1e293b; }
-        .btn-pdf { background-color: #dc2626; } .btn-pdf:hover { background-color: #b91c1c; }
+        .btn-pdf { background-color: #dc2626; opacity: 0.8; } .btn-pdf:hover { opacity: 1; }
 
         /* Header Document */
-        .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #000; padding-bottom: 15px; margin-bottom: 25px; position: relative; z-index: 1; }
-        .company-info h2 { color: #0f172a; font-size: 14pt; font-weight: 800; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.03em; }
-        .company-info p { font-size: 9.5pt; color: #1e293b; line-height: 1.5; }
-        .doc-meta { text-align: right; line-height: 1.6; font-size: 9.5pt; color: #1e293b; }
+        .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #000; padding-bottom: 12px; margin-bottom: 20px; position: relative; z-index: 1; }
+        .company-info h2 { color: #0f172a; font-size: 13pt; font-weight: 800; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.03em; }
+        .company-info p { font-size: 9pt; color: #1e293b; line-height: 1.4; }
+        .doc-meta { text-align: right; line-height: 1.5; font-size: 9pt; color: #1e293b; }
         .doc-meta .font-bold { font-weight: 700; }
         
-        .report-title { text-align: center; font-size: 16pt; font-weight: 800; margin-bottom: 25px; color: #0f172a; text-transform: uppercase; letter-spacing: 0.05em; position: relative; z-index: 1; }
+        .report-title { text-align: center; font-size: 15pt; font-weight: 800; margin-bottom: 20px; color: #0f172a; text-transform: uppercase; letter-spacing: 0.05em; position: relative; z-index: 1; }
         
         /* ========================================================
-           Bảng Số Liệu: Viền Đen Thép (Solid Black Borders)
+           TỐI ƯU BẢNG (COMPACT MODE) - Siết padding, nhỏ font
            ======================================================== */
-        .table-data { width: 100%; border-collapse: collapse; margin-bottom: 25px; position: relative; z-index: 1; border: 1pt solid #000; }
-        .table-data th, .table-data td { padding: 12px 10px; text-align: left; vertical-align: middle; border: 1pt solid #000; }
-        .table-data th { background-color: #f8fafc; color: #0f172a; font-weight: 700; text-transform: uppercase; font-size: 8.5pt; letter-spacing: 0.05em; text-align: center; }
-        .table-data tbody tr:hover { background-color: #f1f5f9; }
+        .table-data { width: 100%; border-collapse: collapse; margin-bottom: 20px; position: relative; z-index: 1; border: 1pt solid #000; }
+        .table-data th, .table-data td { 
+            padding: 6px 8px; /* Đã siết nhỏ từ 12px xuống 6px để chứa nhiều dòng hơn */
+            text-align: left; 
+            vertical-align: middle; 
+            border: 1pt solid #000; 
+            font-size: 9pt; /* Cỡ chữ tối ưu in ấn */
+        }
+        .table-data th { background-color: #f8fafc; color: #0f172a; font-weight: 700; text-transform: uppercase; font-size: 8pt; text-align: center; }
         
         .col-money { text-align: right !important; padding-right: 15px !important; }
         .text-center { text-align: center; } 
         .font-bold { font-weight: 700; color: #0f172a; }
-        .text-sub { font-size: 8.5pt; color: #475569; margin-top: 2px; display: block; }
+        .text-sub { font-size: 8pt; color: #475569; margin-top: 1px; display: block; }
         
-        .total-row { background-color: #f8fafc; }
-        .total-row td { font-weight: 800; font-size: 11pt; color: #0f172a; padding: 15px 10px; }
-        .total-amount { color: #dc2626 !important; font-size: 13pt !important; }
+        .total-row td { font-weight: 800; font-size: 10.5pt; color: #0f172a; padding: 10px 10px; background-color: #f8fafc; }
+        .total-amount { color: #dc2626 !important; font-size: 12pt !important; }
 
-        .sops-note { margin-top: 10px; padding: 12px 16px; background: #f8fafc; border-left: 4px solid #0f172a; font-size: 9.5pt; color: #1e293b; line-height: 1.6; position: relative; z-index: 1; }
+        .sops-note { margin-top: 10px; padding: 10px 15px; background: #f8fafc; border-left: 4px solid #0f172a; font-size: 9pt; color: #1e293b; line-height: 1.5; position: relative; z-index: 1; }
         
-        /* ========================================================
-           Khu Vực Chữ Ký: Không viền, Không vạch kẻ dọc
-           ======================================================== */
-        .signatures { 
-            display: flex; 
-            width: 100%; 
-            margin-top: 40px; 
-            position: relative; 
-            z-index: 1; 
-            background: #fff; 
-        }
-        .signatures .sig-box { 
-            flex: 1 1 0; /* Ép chia 5 phần bằng nhau tuyệt đối */
-            text-align: center; 
-            padding: 0 5px; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-        }
-        .signatures h4 { 
-            font-weight: 700; 
-            color: #0f172a; 
-            font-size: 9.5pt; 
-            text-transform: uppercase; 
-            min-height: 35px; /* Giữ trục ngang ổn định */
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            line-height: 1.3;
-        }
-        .signatures p.sub { 
-            font-size: 8.5pt; 
-            font-style: italic; 
-            color: #475569; 
-            margin-top: 4px; 
-            margin-bottom: 90px; /* Không gian trống để ký */
-        }
+        /* Khu Vực Chữ Ký */
+        .signatures { display: flex; width: 100%; margin-top: 30px; position: relative; z-index: 1; background: #fff; page-break-inside: avoid; }
+        .signatures .sig-box { flex: 1 1 0; text-align: center; padding: 0 5px; display: flex; flex-direction: column; align-items: center; }
+        .signatures h4 { font-weight: 700; color: #0f172a; font-size: 9pt; text-transform: uppercase; min-height: 32px; display: flex; align-items: center; justify-content: center; line-height: 1.3; }
+        .signatures p.sub { font-size: 8pt; font-style: italic; color: #475569; margin-top: 2px; margin-bottom: 80px; }
 
         #error-banner { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; padding: 12px; text-align: center; font-weight: 600; font-size: 12.5px; border-radius: 6px; display: none; margin-bottom: 15px; }
 
+        /* ========================================================
+           LÕI CÔNG NGHỆ IN ẤN (NATIVE PRINT ENGINE)
+           ======================================================== */
         @media print {
             body { background: white; }
             .control-panel, .no-print { display: none !important; }
             .report-container { margin: 0; padding: 0; box-shadow: none; border: none; max-width: 100%; border-radius: 0; }
-            @page { size: A4 portrait; margin: 15mm; }
+            @page { size: A4 portrait; margin: 12mm 15mm; } /* Căn lề chuẩn A4 */
+            
+            /* Kỹ thuật 1: Ép lặp Tiêu đề bảng ở các trang tiếp theo */
+            thead { display: table-header-group; }
+            
+            /* Kỹ thuật 2: Chống cắt ngang bụng dòng chữ hoặc chữ ký */
+            tr { page-break-inside: avoid; break-inside: avoid; }
+            .signatures, .sops-note { page-break-inside: avoid; break-inside: avoid; }
         }
     </style>
 </head>
@@ -128,8 +109,8 @@
             </div>
         </div>
         <div class="print-options">
-            <button class="btn-print" onclick="window.print()">🖨️ In Máy A4</button>
-            <button class="btn-pdf" onclick="exportPDF()">📄 Tải PDF</button>
+            <button class="btn-print" onclick="window.print()" title="Ưu tiên dùng nút này để bản in PDF phân trang chuẩn nhất">🖨️ In / Lưu PDF (Khuyên dùng)</button>
+            <button class="btn-pdf" onclick="exportPDF()" title="Lưu nhanh PDF 1 trang dài (Bỏ qua phân trang)">📄 Tải Nhanh</button>
         </div>
     </div>
 
@@ -141,7 +122,7 @@
         <div class="header">
             <div class="company-info">
                 <h2>CÔNG TY TNHH LALIA VIỆT NAM</h2>
-                <p><b>Trụ sở:</b> L88 Đường Đông Hương 1, Phường Hạc Thành, Tỉnh Thanh Hóa</p>
+                <p><b>Trụ sở:</b> L88 Đường Đông Hương 1, Phường Hạc Thành, Tỉnh Thanh Hóa </p>
                 <p><b>Hotline:</b> 09.8686.1627 &nbsp;|&nbsp; <b>Web:</b> www.balang.com.vn</p>
             </div>
             <div class="doc-meta">
@@ -174,10 +155,9 @@
         </table>
 
         <div class="sops-note">
-            <span style="font-weight: 800; color: #0f172a;">[Quy định Quản trị Dòng tiền]:</span> Yêu cầu Giám sát khu vực đôn đốc nhân sự trực thuộc thu hồi dứt điểm các khoản công nợ. Áp dụng kỷ luật SOPs trong đàm phán để đảm bảo tỷ lệ chuyển đổi dòng tiền đạt 100% trong kỳ.
+            <span style="font-weight: 800; color: #0f172a;">[SOPs Quản trị Dòng tiền]:</span> Yêu cầu Giám sát khu vực đôn đốc nhân sự trực thuộc thu hồi dứt điểm các khoản công nợ. Áp dụng kỷ luật thép trong đàm phán để đảm bảo tỷ lệ chuyển đổi dòng tiền đạt 100% trong kỳ. Báo cáo tự động kết xuất từ Database.
         </div>
 
-        <!-- Layout 5 Chữ ký: Không viền, dóng thẳng Baseline -->
         <div class="signatures">
             <div class="sig-box">
                 <h4>Người Lập Bảng</h4>
@@ -203,7 +183,6 @@
     </div>
 
     <script>
-        // CẤU HÌNH API 
         const API_URL = 'https://script.google.com/macros/s/AKfycbwOvmT0nMfzN0xMgjqbsyIDKXI1lXHgCYYxdCUm2JfIiRrFqyf51iG8d8JmWcNM3JxR/exec'; 
         const API_TOKEN = 'Lalia2026@Huy'; 
         let globalData = []; 
@@ -227,7 +206,7 @@
                     throw new Error(json.message || "Dữ liệu trả về rỗng.");
                 }
             } catch (error) {
-                showError("Lỗi kết nối máy chủ dữ liệu AppSheet. Đang hiển thị Chế Độ Bản Nháp (Demo Mode).");
+                showError("Lỗi kết nối máy chủ. Đang tự động sinh 40 dòng dữ liệu ảo (Demo Mode) để Test phân trang.");
                 loadDemoData(); 
             } finally {
                 populateFilters();
@@ -236,13 +215,21 @@
             }
         }
 
+        // Tự động sinh 40 dòng dữ liệu để Test vỡ trang
         function loadDemoData() {
             document.getElementById('watermark-container').innerHTML = '<div class="demo-watermark">BẢN IN THỬ NGHIỆM</div>';
-            globalData = [
-                { "Tên khách hàng": "Đại lý Thuyết dự", "Địa chỉ": "Đông Lĩnh, Đông Sơn", "Số Điện thoại": "0916.086.839", "Người phụ trách": "THR101", "Tên_1": "Nguyễn Trọng Khánh", "Giám sát": "THR030", "Tên_gs": "Nguyễn Quang Hải", "Còn nợ": "10,000,000" },
-                { "Tên khách hàng": "Đại lý Cô Tám", "Địa chỉ": "Chợ Rừng Thông, Đông Sơn", "Số Điện thoại": "0387.406.132", "Người phụ trách": "THR101", "Tên_1": "Nguyễn Trọng Khánh", "Giám sát": "THR030", "Tên_gs": "Nguyễn Quang Hải", "Còn nợ": "7,783,000" },
-                { "Tên khách hàng": "Tạp hóa Bình Hà", "Địa chỉ": "Ngã 3 Rừng Thông", "Số Điện thoại": "0981.750.593", "Người phụ trách": "THR045", "Tên_1": "Trần Văn A", "Giám sát": "THR030", "Tên_gs": "Nguyễn Quang Hải", "Còn nợ": "1,500,000" }
-            ];
+            globalData = [];
+            for(let i = 1; i <= 40; i++) {
+                let tienNo = (Math.floor(Math.random() * 20) + 1) * 500000; // Nợ ngẫu nhiên
+                globalData.push({ 
+                    "Tên khách hàng": `Đại lý Demo Ba Làng số ${i}`, 
+                    "Địa chỉ": `Tuyến đường số ${i}, Thanh Hóa`, 
+                    "Số Điện thoại": "09" + Math.floor(10000000 + Math.random() * 90000000), 
+                    "Người phụ trách": "THR101", "Tên_1": "Nguyễn Trọng Khánh", 
+                    "Giám sát": "THR030", "Tên_gs": "Nguyễn Quang Hải", 
+                    "Còn nợ": tienNo.toString() 
+                });
+            }
         }
 
         function showError(msg) {
@@ -309,7 +296,7 @@
             });
 
             if(stt === 1) {
-                tbody.innerHTML = `<tr><td colspan="5" class="text-center" style="padding: 30px; color: #64748b;">Không có dữ liệu công nợ phát sinh trong bộ lọc này.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center" style="padding: 20px; color: #64748b;">Không có dữ liệu công nợ.</td></tr>`;
             }
 
             totalEl.textContent = total.toLocaleString('vi-VN');
@@ -317,14 +304,14 @@
 
         function exportPDF() {
             document.getElementById('loading-overlay').classList.remove('hidden');
-            document.getElementById('loading-text').textContent = "Đang kết xuất tệp PDF phân giải cao...";
+            document.getElementById('loading-text').textContent = "Đang kết xuất...";
             
             const element = document.getElementById('report-content');
             const opt = {
                 margin:       [10, 0, 10, 0],
                 filename:     `BaoCao_CongNo_AR${document.getElementById('doc-id').textContent}.pdf`,
                 image:        { type: 'jpeg', quality: 1 },
-                html2canvas:  { scale: 2.5, useCORS: true, letterRendering: true, backgroundColor: '#ffffff' },
+                html2canvas:  { scale: 2, useCORS: true },
                 jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
             };
 
